@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Markdown Customizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- marked.js for client-side Markdown parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Live CSS injection target -->
+  <style id="custom-style"></style>
+</head>
+<body>
+
+<!-- ── Header ───────────────────────────────────────── -->
+<header id="app-header">
+  <div class="header-logo">
+    <div class="logo-icon">✦</div>
+    CSS Markdown Customizer
+  </div>
+
+  <div class="header-center">
+    <button id="btn-user-panel" class="panel-toggle-btn active">User Panel</button>
+    <button id="btn-interactive-panel" class="panel-toggle-btn">Interactive Panel</button>
+  </div>
+
+  <div class="header-status">
+    <span class="status-dot"></span>
+    Live Preview
+  </div>
+</header>
+
+<!-- ── Main ─────────────────────────────────────────── -->
+<main id="app-main">
+
+  <!-- ── Left: CSS Workspace ──────────────────────── -->
+  <section class="panel" id="css-panel">
+    <div class="panel-header">
+      <span class="panel-title">CSS Workspace</span>
+      <span class="panel-badge css">CSS</span>
+    </div>
+
+    <!-- User Panel: raw textarea -->
+    <div id="user-panel" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+      <textarea
+        id="css-input"
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        placeholder="/* Write your CSS here... */"
+      ></textarea>
+    </div>
+
+    <!-- Interactive Panel: visual controls -->
+    <div id="interactive-panel">
+
+      <div id="controls-scroll">
+
+        <!-- BOXES category -->
+        <div class="control-section" data-cat="boxes">
+          <div class="section-header">
+            <span class="section-icon icon-boxes">⬜</span>
+            Box Model
+          </div>
+          <div class="control-rows">
+
+            <div class="control-row">
+              <div class="control-label">
+                Background Color
+                <span class="control-value" data-for="ctrl-bg-color">#0f0f13</span>
+              </div>
+              <div class="control-input-row">
+                <input type="color" id="ctrl-bg-color" value="#0f0f13" />
+                <span style="font-size:11px; color:var(--text-muted);">Pick a background color</span>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                Padding
+                <span class="control-value" data-for="ctrl-padding">0<span style="opacity:.6">px</span></span>
+              </div>
+              <div class="control-input-row">
+                <input type="range" id="ctrl-padding" min="0" max="80" value="0" data-suffix="px" />
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                Max Width
+                <span class="control-value" data-for="ctrl-width">680<span style="opacity:.6">px</span></span>
+              </div>
+              <div class="control-input-row">
+                <input type="range" id="ctrl-width" min="300" max="1200" value="680" data-suffix="px" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FONTS category -->
+        <div class="control-section hidden" data-cat="fonts">
+          <div class="section-header">
+            <span class="section-icon icon-fonts">𝗔</span>
+            Typography
+          </div>
+          <div class="control-rows">
+
+            <div class="control-row">
+              <div class="control-label">
+                Font Size
+                <span class="control-value" data-for="ctrl-font-size">16<span style="opacity:.6">px</span></span>
+              </div>
+              <div class="control-input-row">
+                <input type="range" id="ctrl-font-size" min="10" max="36" value="16" data-suffix="px" />
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                Font Weight
+                <span class="control-value" data-for="ctrl-font-weight">400</span>
+              </div>
+              <div class="control-input-row">
+                <select id="ctrl-font-weight">
+                  <option value="300">300 — Light</option>
+                  <option value="400" selected>400 — Regular</option>
+                  <option value="500">500 — Medium</option>
+                  <option value="600">600 — Semibold</option>
+                  <option value="700">700 — Bold</option>
+                  <option value="800">800 — Extrabold</option>
+                  <option value="900">900 — Black</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                Font Family
+                <span class="control-value" data-for="ctrl-font-family">Georgia</span>
+              </div>
+              <div class="control-input-row">
+                <select id="ctrl-font-family">
+                  <option value="Georgia">Georgia (Serif)</option>
+                  <option value="'Times New Roman'">Times New Roman</option>
+                  <option value="'Palatino Linotype'">Palatino (Serif)</option>
+                  <option value="Inter">Inter (Sans)</option>
+                  <option value="system-ui">System UI</option>
+                  <option value="Arial">Arial (Sans)</option>
+                  <option value="'Helvetica Neue'">Helvetica Neue</option>
+                  <option value="'JetBrains Mono'">JetBrains Mono</option>
+                  <option value="monospace">Monospace</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SELECTORS category -->
+        <div class="control-section hidden" data-cat="selectors">
+          <div class="section-header">
+            <span class="section-icon icon-selectors">{}</span>
+            Selectors
+          </div>
+          <div class="control-rows">
+
+            <div class="control-row">
+              <div class="control-label">Target Selector</div>
+              <div class="selector-targets">
+                <button class="target-btn active" data-target="body">body</button>
+                <button class="target-btn" data-target="h1">h1</button>
+                <button class="target-btn" data-target="h2">h2</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                Font Size
+                <span class="control-value" data-for="ctrl-font-size">16<span style="opacity:.6">px</span></span>
+              </div>
+              <div class="control-input-row">
+                <input type="range" id="ctrl-sel-font-size" min="10" max="72" value="16" data-suffix="px" />
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                Text Color
+                <span class="control-value" data-for="ctrl-sel-color">#e8e8f0</span>
+              </div>
+              <div class="control-input-row">
+                <input type="color" id="ctrl-sel-color" value="#e8e8f0" />
+                <span style="font-size:11px; color:var(--text-muted);">Pick a text color</span>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                Font Weight
+                <span class="control-value" data-for="ctrl-sel-weight">400</span>
+              </div>
+              <div class="control-input-row">
+                <select id="ctrl-sel-weight">
+                  <option value="300">300 — Light</option>
+                  <option value="400" selected>400 — Regular</option>
+                  <option value="500">500 — Medium</option>
+                  <option value="600">600 — Semibold</option>
+                  <option value="700">700 — Bold</option>
+                  <option value="800">800 — Extrabold</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /controls-scroll -->
+
+      <!-- Bottom icon navbar -->
+      <nav id="bottom-navbar">
+        <button class="nav-item active" data-cat="boxes">
+          <span class="nav-icon">⬜</span>
+          <span class="nav-label">Boxes</span>
+        </button>
+        <button class="nav-item" data-cat="fonts">
+          <span class="nav-icon">𝗔</span>
+          <span class="nav-label">Fonts</span>
+        </button>
+        <button class="nav-item" data-cat="selectors">
+          <span class="nav-icon">{}</span>
+          <span class="nav-label">Selectors</span>
+        </button>
+      </nav>
+
+    </div><!-- /interactive-panel -->
+  </section>
+
+  <!-- ── Divider ──────────────────────────────────── -->
+  <div id="panel-divider" class="panel-divider" title="Drag to resize"></div>
+
+  <!-- ── Right: Markdown Preview ──────────────────── -->
+  <section class="panel" id="preview-panel">
+    <div class="panel-header">
+      <span class="panel-title">Markdown Preview</span>
+      <span class="panel-badge md">LIVE</span>
+    </div>
+
+    <div id="md-source-bar">
+      <span id="md-source-label">Markdown Source</span>
+      <span id="md-char-count">0 chars</span>
+    </div>
+
+    <!-- Hidden textarea for markdown input (edit via CSS panel textarea area) -->
+    <!-- We expose a compact edit strip so the right panel stays focused on preview -->
+    <div style="position:relative; flex-shrink:0; border-bottom:1px solid var(--border);">
+      <textarea
+        id="md-input"
+        spellcheck="false"
+        style="width:100%; height:90px; padding:10px 16px; font-family:var(--font-mono); font-size:12px; color:var(--text-secondary); background:var(--bg-secondary); border:none; outline:none; resize:none; line-height:1.6;"
+        placeholder="Type your Markdown here…"
+      ></textarea>
+    </div>
+
+    <div id="preview-scroll">
+      <div id="markdown-output"></div>
+    </div>
+
+    <!-- Export controls -->
+    <div id="export-controls">
+      <button class="export-btn" id="btn-save-md" title="Save as Markdown file">
+        <span>↓</span> Markdown
+      </button>
+      <button class="export-btn" id="btn-save-html" title="Save as styled HTML file">
+        <span>↓</span> HTML
+      </button>
+      <button class="export-btn" id="btn-copy-notion" title="Copy plain text for Notion">
+        <span>⎘</span> Notion
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast notification -->
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
